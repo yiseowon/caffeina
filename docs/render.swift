@@ -13,11 +13,10 @@ let canvas = NSImage(size: NSSize(width: 1600, height: 1000), flipped: false) { 
     text("caffeina", 100, 660, 150, .white, .bold)
     text("깨어 있어야 할 때, 커피 한 잔.", 110, 600, 34, .white, .medium)
     text("메뉴 막대에서 고르는 절전 방지", 110, 543, 24, muted)
-    let cup = NSImage(systemSymbolName: "cup.and.saucer", accessibilityDescription: nil)!
+    let cup = NSImage(systemSymbolName: "cup.and.saucer", accessibilityDescription: nil)!.withSymbolConfiguration(.init(paletteColors: [.white]))!
+    cup.isTemplate = false
     let cupRect = NSRect(x: 980, y: 630, width: 320, height: 320 * cup.size.height / cup.size.width)
     cup.draw(in: cupRect)
-    NSColor.white.setFill()
-    cupRect.fill(using: .sourceAtop)
     NSColor.white.setStroke()
     for x: CGFloat in [1090, 1180] {
         let steam = NSBezierPath()
